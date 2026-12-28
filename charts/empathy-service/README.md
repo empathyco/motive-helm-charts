@@ -8,7 +8,7 @@ Do not edit README.md by hand.
 -->
 # empathy-service
 
-![Version: 0.1.0](https://img.shields.io/badge/Version-0.1.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.1.0](https://img.shields.io/badge/AppVersion-0.1.0-informational?style=flat-square)
+![Version: 0.1.1](https://img.shields.io/badge/Version-0.1.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.1.0](https://img.shields.io/badge/AppVersion-0.1.0-informational?style=flat-square)
 
 Generic Helm chart for deploying a single HTTP-style workload (`Deployment` + `Service`) with optional classic `Ingress`, optional [Gateway API](https://gateway-api.sigs.k8s.io/) `HTTPRoute` (internal/public), autoscaling (KEDA), observability (Prometheus Operator), External Secrets, RBAC, and NetworkPolicy.
 
@@ -62,6 +62,7 @@ Kubernetes: `>=1.25.0-0`
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | affinity | object | `{}` | Pod affinity / anti-affinity (full `spec.template.spec.affinity` object) |
+| args | list | `[]` | Container arguments (`args`); leave empty to keep the image's `CMD`. Rendered through `tpl`, so values may reference Helm expressions. |
 | autoscaling.enabled | bool | `false` | When true, create a KEDA `ScaledObject` for this workload |
 | autoscaling.keda.cooldownPeriod | int | `300` | Cooldown before scaling to zero or after last trigger (seconds) |
 | autoscaling.keda.fallback | object | `{}` | Optional fallback when metrics are unavailable (see KEDA docs); empty object omits `fallback` from the ScaledObject |
@@ -69,6 +70,7 @@ Kubernetes: `>=1.25.0-0`
 | autoscaling.keda.triggers | list | `[{"metadata":{"value":"80"},"metricType":"Utilization","type":"cpu"}]` | KEDA trigger definitions (see KEDA docs); default scales on CPU average utilization |
 | autoscaling.maxReplicas | int | `10` | Maximum replicas when autoscaling is enabled |
 | autoscaling.minReplicas | int | `1` | Minimum replicas when autoscaling is enabled |
+| command | list | `[]` | Container entrypoint override (`command`); leave empty to keep the image's `ENTRYPOINT`. Rendered through `tpl`, so values may reference Helm expressions. |
 | configMapFromContent | list | `[]` | File-content ConfigMaps: each item becomes a `<fullname>-content-<nameSuffix>` ConfigMap with one data key (`fileName`). With `autoMount: true` (default), the chart adds a volume and volumeMount on the main container. |
 | containerSecurityContext.allowPrivilegeEscalation | bool | `false` | Disallow privilege escalation |
 | containerSecurityContext.capabilities.drop | list | `["ALL"]` | Linux capabilities to drop (default drops all) |

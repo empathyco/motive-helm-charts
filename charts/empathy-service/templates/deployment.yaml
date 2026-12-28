@@ -59,6 +59,14 @@ spec:
           {{- end }}
           image: {{ include "empathy-service.image" . }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          {{- with .Values.command }}
+          command:
+            {{- tpl (toYaml .) $ | nindent 12 }}
+          {{- end }}
+          {{- with .Values.args }}
+          args:
+            {{- tpl (toYaml .) $ | nindent 12 }}
+          {{- end }}
           {{- with .Values.envList }}
           env:
             {{- tpl (toYaml .) $ | nindent 12 }}
