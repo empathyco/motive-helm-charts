@@ -36,6 +36,11 @@ image:
 # -- Image pull secrets (`kubernetes.io/dockerconfigjson` or similar)
 imagePullSecrets: []
 
+# -- Container entrypoint override (`command`); leave empty to keep the image's `ENTRYPOINT`. Rendered through `tpl`, so values may reference Helm expressions.
+command: []
+# -- Container arguments (`args`); leave empty to keep the image's `CMD`. Rendered through `tpl`, so values may reference Helm expressions.
+args: []
+
 # Deployment rollout strategy (`strategy` on the Deployment).
 strategy:
   # -- `RollingUpdate` or `Recreate`
